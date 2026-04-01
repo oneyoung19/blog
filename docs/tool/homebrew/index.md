@@ -158,6 +158,38 @@ tree -I "node_modules|dist"  # 排除指定目录
 tree -d              # 只显示目录
 ```
 
+### chezmoi
+
+dotfiles 管理工具，用 Go 编写。将 `~/.zshrc`、`~/.gitconfig` 等配置文件统一纳入版本控制，并支持跨机器同步，同一份配置可以一键部署到新机器上。支持模板语法，可针对不同机器生成差异化配置。
+
+```shell
+brew install chezmoi
+
+# 初始化（关联 GitHub 上的 dotfiles 仓库）
+chezmoi init https://github.com/<username>/dotfiles
+
+# 在新机器上一键应用所有配置
+chezmoi apply
+
+# 将已有配置文件纳入 chezmoi 管理
+chezmoi add ~/.zshrc
+chezmoi add ~/.gitconfig
+
+# 编辑被管理的配置文件
+chezmoi edit ~/.zshrc
+
+# 预览本次变更（不实际应用）
+chezmoi diff
+
+# 应用变更
+chezmoi apply
+
+# 推送到远程仓库
+chezmoi cd && git add . && git commit -m "update" && git push
+```
+
+chezmoi 管理的源文件存放在 `~/.local/share/chezmoi/`，本质是一个 Git 仓库。
+
 ---
 
 ## 开发工具
