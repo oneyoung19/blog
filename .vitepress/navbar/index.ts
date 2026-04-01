@@ -595,6 +595,10 @@ export default [
         link: '/tool/web-extension/1.devlopment.md'
       },
       {
+        text: 'Homebrew',
+        link: '/tool/homebrew/'
+      },
+      {
         text: 'AI工具',
         link: '/tool/AI/'
       }
